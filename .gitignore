@@ -1,0 +1,9 @@
+/build*/
+.DS_Store
+__pycache__/
+.env
+.env.*
+*.pem
+*.key
+*.db
+*.sqlite*

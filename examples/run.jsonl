@@ -1,0 +1,6 @@
+{"protocol_version":1,"event_id":"demo","request_id":"0","operation":"initialize","params":{"input_hash":"0000000000000000000000000000000000000000000000000000000000000000","seed":1,"nodes":[{"id":0,"name":"Start","x_m":0,"y_m":0,"initial_persons":5},{"id":1,"name":"Via","x_m":1,"y_m":1,"initial_persons":0},{"id":2,"name":"End","x_m":2,"y_m":0,"initial_persons":0}],"edges":[{"from":0,"to":2,"length_m":2,"width_m":1,"accessible":false},{"from":0,"to":1,"length_m":2,"width_m":1,"accessible":true},{"from":1,"to":2,"length_m":2,"width_m":1,"accessible":true}]}}
+{"protocol_version":1,"event_id":"demo","request_id":"1","operation":"route","params":{"from":0,"to":2,"accessible":false}}
+{"protocol_version":1,"event_id":"demo","request_id":"2","operation":"route","params":{"from":0,"to":2,"accessible":true}}
+{"protocol_version":1,"event_id":"demo","request_id":"3","operation":"apply_demand","params":{"from":0,"to":2,"persons":3,"command_id":"trip"}}
+{"protocol_version":1,"event_id":"demo","request_id":"4","operation":"step","params":{}}
+{"protocol_version":1,"event_id":"demo","request_id":"5","operation":"forecast","params":{"horizon_seconds":60}}

@@ -1,0 +1,23 @@
+cmake_minimum_required(VERSION 3.16)
+project(FlowlabEngine LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+find_path(YYJSON_INCLUDE_DIR yyjson.h)
+find_library(YYJSON_LIBRARY NAMES yyjson)
+if(NOT YYJSON_INCLUDE_DIR OR NOT YYJSON_LIBRARY)
+  message(FATAL_ERROR "Install yyjson and set CMAKE_PREFIX_PATH to its installation prefix.")
+endif()
+
+add_library(flowlab_routing src/Graph.cpp src/CostStrategy.cpp src/RoutingEngine.cpp)
+target_include_directories(flowlab_routing PUBLIC include)
+add_executable(flowlab_engine src/main.cpp)
+target_include_directories(flowlab_engine PRIVATE "${YYJSON_INCLUDE_DIR}")
+target_link_libraries(flowlab_engine PRIVATE flowlab_routing "${YYJSON_LIBRARY}")
+
+include(CTest)
+if(BUILD_TESTING)
+  find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  add_test(NAME simulation COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/simulation.py" $<TARGET_FILE:flowlab_engine>)
+endif()
