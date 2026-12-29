@@ -1,5 +1,24 @@
 # FLOWLAB Engine
 
+**What happens when a shortcut closes?** Compare two runs of the same synthetic crowd simulation. With 30 people, the first arrival moves from 3 to 5 seconds and the last from 30 to 32 seconds.
+
+![Cumulative arrivals with the shortcut open and closed](arrivals.svg)
+
+### Reproduce the experiment
+
+After the [build](#build-and-run), run from the repository root:
+
+```sh
+python3 compare_routes.py build/flowlab_engine
+python3 compare_routes.py build/flowlab_engine --people 100 --csv > arrivals.csv
+```
+
+The [experiment](compare_routes.py) takes the three-node graph from [run.jsonl](examples/run.jsonl), puts everyone at node 0 and requests trips to node 2. Each run starts a fresh engine. Closing the 2 m direct link leaves a 4 m path via node 1. The open case still allows congestion-aware rerouting. CSV counts include completed trips through each second. Try 1–500 people.
+
+Have another graph that changes the result? [Propose a synthetic test case](https://github.com/hikang123/flowlab-engine/issues/new) with your topology and expected outcome.
+
+## Engine
+
 A C++17 command-line engine for routing and discrete-time flow experiments on synthetic graphs. One process holds one scenario in memory. It reads one JSON request per line from standard input and writes one response per line to standard output.
 
 ## Build and run
