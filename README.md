@@ -1,5 +1,7 @@
 # FLOWLAB Engine
 
+[Contribute in English](CONTRIBUTING.md) · [Open an issue](https://github.com/hikang123/flowlab-engine/issues/new) · [Browse pull requests](https://github.com/hikang123/flowlab-engine/pulls)
+
 **What happens when a shortcut closes?** Compare two runs of the same synthetic crowd simulation. With 30 people, the first arrival moves from 3 to 5 seconds and the last from 30 to 32 seconds.
 
 ![Cumulative arrivals with the shortcut open and closed](arrivals.svg)
